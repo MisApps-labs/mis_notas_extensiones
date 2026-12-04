@@ -137,7 +137,9 @@ function envelope(type, id) {
 
 /**
  * Cifra una nota nueva. Mismos campos que RemoteCodec.encodeNote.
- * @param {{id:string, folderId:?string, title:string, content:string, color?:string, isPinned?:boolean, updatedAt?:number}} note
+ * `isArchived` e `isLocked` son opcionales (notas archivadas y bloqueadas de Mis Notas para Android): solo se escriben si
+ * valen true, como hacen las apps, para que los clientes antiguos los ignoren.
+ * @param {{id:string, folderId:?string, title:string, content:string, color?:string, isPinned?:boolean, isArchived?:boolean, isLocked?:boolean, updatedAt?:number}} note
  */
 export async function encodeNote(note, key) {
   const payload = {
@@ -149,6 +151,8 @@ export async function encodeNote(note, key) {
     updatedAt: note.updatedAt ?? Date.now(),
     isTrashed: false
   };
+  if (note.isArchived) payload.isArchived = true;
+  if (note.isLocked) payload.isLocked = true;
   return seal('note', note.id, payload, key);
 }
 

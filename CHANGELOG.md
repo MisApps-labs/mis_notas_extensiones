@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.1.1 — 2026-12-04
+
+- El formato de las notas admite los campos opcionales `isArchived` e `isLocked` de Mis Notas para Android (notas archivadas y bloqueadas), con pruebas. La extensión solo crea notas nuevas, así que nunca quitaba ese estado a las existentes.
+
 ## 1.1.0 — 2026-11-24
 
 - Compatibilidad con el **cifrado v3** de Mis Notas para Android 1.0.2 (Argon2id, cifrado en sobre, llavero con varias claves, ficheros con `kid`, `rev` y relleno, lápidas cifradas). Una bóveda actualizada en el móvil se desbloquea aquí con la misma contraseña; las rotaciones de clave de otros dispositivos se recogen solas.

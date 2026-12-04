@@ -50,6 +50,14 @@ test('escribe notas v3 con kid, rev y relleno que las apps pueden leer', async (
   assert.equal(payload.title, 'Desde el navegador');
   assert.equal(payload.rev, 1);
   assert.equal(payload.isTrashed, false);
+  // Los campos opcionales no aparecen si no se piden…
+  assert.equal('isArchived' in payload, false);
+  assert.equal('isLocked' in payload, false);
+  // …y se escriben como los escriben las apps cuando sí.
+  const flagged = JSON.parse(await encodeNote({ id: 'x3', title: 't', content: 'c', isArchived: true, isLocked: true }, ring));
+  const flaggedPayload = JSON.parse(await decryptText(flagged.payload, ring.keys.get(ring.current), 'note:x3'));
+  assert.equal(flaggedPayload.isArchived, true);
+  assert.equal(flaggedPayload.isLocked, true);
   const folder = JSON.parse(await encodeFolder({ id: 'f9', name: 'Web' }, ring));
   assert.equal((await decodeFolder(JSON.stringify(folder), 'f9', ring)).name, 'Web');
 });
