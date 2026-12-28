@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.1.2 — 2026-12-28
+
+- Al pegar la dirección de otro servidor junto a la que ya había en el campo se formaba un servidor inexistente y la conexión fallaba; ahora se usa la última. Al desconectar la cuenta se vacía el formulario.
+
 ## 1.1.1 — 2026-12-04
 
 - El formato de las notas admite los campos opcionales `isArchived` e `isLocked` de Mis Notas para Android (notas archivadas y bloqueadas), con pruebas. La extensión solo crea notas nuevas, así que nunca quitaba ese estado a las existentes.

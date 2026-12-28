@@ -205,6 +205,8 @@ $('disconnect').addEventListener('click', async () => {
   await clearAccount();
   await setPrefs({ defaultFolderId: null, lastFolderId: undefined });
   if (account) chrome.permissions.remove({ origins: [originPattern(account.server)] }).catch(() => {});
+  // Formulario limpio para conectar otra cuenta.
+  for (const id of ['server', 'username', 'app-password']) $(id).value = '';
   notice('account-notice', '');
   notice('vault-notice', '');
   await call('badge').catch(() => {});

@@ -9,10 +9,14 @@ const DAV_MARKER = '/remote.php/dav/files/';
 
 /**
  * Normaliza lo que escribe el usuario: añade https:// si falta y quita la barra final.
+ * Si hay dos direcciones seguidas (se pegó una detrás de otra) se queda con la última:
+ * `https://https://nube.es` se leería como un servidor llamado «https».
  * Si es una URL WebDAV completa, la conserva tal cual (como AuthPreferences.buildWebDavRootUrl).
  */
 export function normalizeServer(input) {
-  let s = (input || '').trim();
+  let s = (input || '').replace(/[\s\u00A0\u200B-\u200F\u2060\uFEFF]+/g, '');
+  const schemes = [...s.split('?')[0].matchAll(/https?:\/\//gi)];
+  if (schemes.length) s = s.slice(schemes.at(-1).index);
   if (!s) throw new Error('server-empty');
   if (!/^https?:\/\//i.test(s)) s = `https://${s}`;
   const url = new URL(s);
